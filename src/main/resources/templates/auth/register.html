@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng ký - Smart Cinema</title><style>
+    :root{--bg:#eef3f8;--surface:#fff;--surface2:#f8fafc;--ink:#142033;--muted:#667085;--line:#d6deea;--brand:#00796b;--brand2:#005b52;--accent:#d97706;--danger:#b42318;--ok:#067647;--shadow:0 18px 45px rgba(20,32,51,.09)}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at top left,#d9f2ed 0,#eef3f8 34%,#f8fafc 100%);line-height:1.5}a{color:inherit;text-decoration:none}.topbar{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.96);backdrop-filter:blur(10px);color:#fff;padding:14px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 8px 22px rgba(15,23,42,.18)}.brand{font-weight:900;font-size:21px;letter-spacing:0}.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nav a,.link-button{color:#e7eef9;font-size:14px;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 11px;background:rgba(255,255,255,.04)}.link-button{cursor:pointer;font:inherit}.nav a:hover,.link-button:hover{background:rgba(255,255,255,.12)}.wrap{width:min(1180px,calc(100% - 32px));margin:28px auto 52px}.panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;padding:26px;box-shadow:var(--shadow)}.btn{border:0;border-radius:7px;background:linear-gradient(180deg,var(--brand),var(--brand2));color:#fff;padding:10px 15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-shadow:0 9px 18px rgba(0,121,107,.20);width:100%}.btn:hover{filter:brightness(.96)}input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff;outline:none}input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,121,107,.13)}label{font-size:13px;font-weight:800;color:#344054;display:grid;gap:6px}.stack{display:grid;gap:14px}.auth-box{max-width:480px;margin:52px auto}.error-msg{color:var(--danger);font-size:12px;font-weight:bold;margin-top:2px}.alert.success{padding:12px 14px;border-radius:7px;margin-bottom:16px;border:1px solid #abefc6;background:#ecfdf3;color:#05603a;font-weight:700}.footer-link{text-align:center;margin-top:16px;font-size:14px;color:var(--muted)}.footer-link a{color:var(--brand);font-weight:700}
+</style></head>
+<body>
+<div class="topbar"><a class="brand" href="/">Smart Cinema</a><div class="nav"><a href="/login">Đăng nhập</a></div></div>
+<main class="wrap auth-box">
+    <!-- Hiển thị thông báo thành công nếu có -->
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+
+    <section class="panel">
+        <h1 style="margin-top:0">Tạo tài khoản mới</h1>
+        <p class="muted" style="margin-bottom:24px">Vui lòng điền đầy đủ thông tin để bắt đầu đặt vé.</p>
+
+        <form class="stack" method="post" th:action="@{/register}" th:object="${registerRequest}" novalidate>
+            <label>Tên đăng nhập
+                <input th:field="*{username}" placeholder="Từ 4-50 ký tự">
+                <div class="error-msg" th:if="${#fields.hasErrors('username')}" th:text="${#fields.errors('username')[0]}"></div>
+            </label>
+
+            <label>Mật khẩu
+                <input type="password" th:field="*{password}" placeholder="Tối thiểu 6 ký tự">
+                <div class="error-msg" th:if="${#fields.hasErrors('password')}" th:text="${#fields.errors('password')[0]}"></div>
+            </label>
+
+            <label>Họ tên
+                <input th:field="*{fullName}" placeholder="Nhập tên của bạn">
+                <div class="error-msg" th:if="${#fields.hasErrors('fullName')}" th:text="${#fields.errors('fullName')[0]}"></div>
+            </label>
+
+            <label>Email
+                <input type="email" th:field="*{email}" placeholder="email@vi-du.com">
+                <div class="error-msg" th:if="${#fields.hasErrors('email')}" th:text="${#fields.errors('email')[0]}"></div>
+            </label>
+
+            <label>Số điện thoại
+                <input th:field="*{phone}" placeholder="Ví dụ: 0912345678">
+                <div class="error-msg" th:if="${#fields.hasErrors('phone')}" th:text="${#fields.errors('phone')[0]}"></div>
+            </label>
+
+            <button class="btn">Đăng ký ngay</button>
+        </form>
+
+        <div class="footer-link">
+            Đã có tài khoản? <a href="/login">Đăng nhập ngay</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

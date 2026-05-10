@@ -1,0 +1,38 @@
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=c36284d1-5579-413a-a733-55755fa01198, currentDir=C:\Users\pc\Downloads\Prj_Cinema}
+Attempting to read last messages from the daemon log...
+Daemon pid: 9476
+  log file: C:\Users\pc\.gradle\daemon\9.4.1\daemon-9476.out.log
+----- Last 20 lines from daemon log file - daemon-9476.out.log -----
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-05-07T23:42:51.171+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] c.e.prj_cinema.PrjCinemaApplication      : Starting PrjCinemaApplication using Java 17.0.18 with PID 21704 (C:\Users\pc\Downloads\Prj_Cinema\build\classes\java\main started by pc in C:\Users\pc\Downloads\Prj_Cinema)
+2026-05-07T23:42:51.172+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] c.e.prj_cinema.PrjCinemaApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-05-07T23:42:51.439+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
+2026-05-07T23:42:51.444+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 0 JDBC repository interfaces.
+2026-05-07T23:42:51.538+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-05-07T23:42:51.540+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-07T23:42:51.541+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-07T23:42:51.559+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 383 ms
+2026-05-07T23:42:51.595+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-05-07T23:42:51.725+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection conn67: url=jdbc:h2:file:./data/cinema user=ROOT
+2026-05-07T23:42:51.725+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-05-07T23:42:51.948+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 62321 (http) with context path '/'
+2026-05-07T23:42:51.950+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] c.e.prj_cinema.PrjCinemaApplication      : Started PrjCinemaApplication in 0.808 seconds (process running for 2569.055)
+2026-05-07T23:42:51.951+07:00  INFO 21704 --- [Prj_Cinema] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged----- End of the daemon log -----
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
