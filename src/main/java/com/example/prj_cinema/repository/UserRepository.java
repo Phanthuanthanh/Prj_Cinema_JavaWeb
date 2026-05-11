@@ -64,4 +64,14 @@ public class UserRepository {
                 .param("phone", phone)
                 .update();
     }
+
+    public void updateProfile(Long id, String fullName, String email, String phone, String passwordHash) {
+        jdbc.sql("UPDATE users SET full_name = :fullName, email = :email, phone = :phone, password_hash = :passwordHash WHERE id = :id")
+                .param("id", id)
+                .param("fullName", fullName)
+                .param("email", email)
+                .param("phone", phone)
+                .param("passwordHash", passwordHash)
+                .update();
+    }
 }

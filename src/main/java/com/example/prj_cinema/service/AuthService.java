@@ -39,9 +39,16 @@ public class AuthService {
         return users.findById(id).map(this::authUser).orElseThrow();
     }
 
-    public void updateProfile(Long id, String fullName, String email, String phone) {
+    public void updateProfile(Long id, String fullName, String email, String phone, String password) {
         validateProfile(fullName, email, phone);
-        users.updateProfile(id, fullName, email, phone);
+        if (password != null && !password.isBlank()) {
+            if (password.length() < 6) {
+                throw new IllegalArgumentException("Mật khẩu phải có ít nhất 6 ký tự.");
+            }
+            users.updateProfile(id, fullName, email, phone, encoder.encode(password));
+        } else {
+            users.updateProfile(id, fullName, email, phone);
+        }
     }
 
     private void validateAccount(String username, String password, String fullName, String email, String phone) {

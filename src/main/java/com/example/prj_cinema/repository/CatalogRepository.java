@@ -47,6 +47,27 @@ public class CatalogRepository {
                 .list();
     }
 
+    public List<Movie> movies(boolean onlyActive, int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        String sql = """
+                SELECT m.*, g.name genre_name FROM movies m
+                JOIN genres g ON g.id = m.genre_id
+                WHERE (:onlyActive = FALSE OR m.active = TRUE)
+                ORDER BY m.title LIMIT %d OFFSET %d
+                """.formatted(pageSize, offset);
+        return jdbc.sql(sql)
+                .param("onlyActive", onlyActive)
+                .query(this::movie)
+                .list();
+    }
+
+    public long countMovies(boolean onlyActive) {
+        return jdbc.sql("SELECT COUNT(*) FROM movies WHERE (:onlyActive = FALSE OR active = TRUE)")
+                .param("onlyActive", onlyActive)
+                .query(Long.class)
+                .single();
+    }
+
     public Optional<Movie> movieById(Long id) {
         return jdbc.sql("SELECT m.*, g.name genre_name FROM movies m JOIN genres g ON g.id = m.genre_id WHERE m.id = :id")
                 .param("id", id)

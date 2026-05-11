@@ -37,10 +37,9 @@ public class AuthController {
 
     @PostMapping("/login")
     public String login(@Valid @ModelAttribute("loginRequest") LoginRequest request,
-                        BindingResult result, HttpSession session, RedirectAttributes ra) {
+                        BindingResult result, HttpSession session) {
         if (result.hasErrors()) {
-            ra.addFlashAttribute("error", "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.");
-            return "redirect:/login";
+            return "auth/login";
         }
 
         return auth.login(request.getUsername(), request.getPassword())
@@ -53,8 +52,9 @@ public class AuthController {
                     };
                 })
                 .orElseGet(() -> {
-                    ra.addFlashAttribute("error", "Sai tên đăng nhập hoặc mật khẩu.");
-                    return "redirect:/login";
+                    result.rejectValue("username", "auth.invalid", "Sai tên đăng nhập hoặc mật khẩu.");
+                    result.rejectValue("password", "auth.invalid", "Sai tên đăng nhập hoặc mật khẩu.");
+                    return "auth/login";
                 });
     }
 
@@ -68,25 +68,20 @@ public class AuthController {
 
     @PostMapping("/register")
     public String register(@Valid @ModelAttribute("registerRequest") RegisterRequest request,
-                           BindingResult result, RedirectAttributes ra) {
+                           BindingResult result, Model model, RedirectAttributes ra) {
         if (result.hasErrors()) {
-            ra.addFlashAttribute("error", result.getAllErrors().get(0).getDefaultMessage());
-            ra.addFlashAttribute("org.springframework.validation.BindingResult.registerRequest", result);
-            ra.addFlashAttribute("registerRequest", request);
-            return "redirect:/register";
+            return "auth/register";
         }
         try {
             auth.register(request.getUsername(), request.getPassword(), request.getFullName(), request.getEmail(), request.getPhone());
             ra.addFlashAttribute("success", "Đăng ký thành công. Hãy đăng nhập.");
             return "redirect:/login";
         } catch (IllegalArgumentException ex) {
-            ra.addFlashAttribute("error", ex.getMessage());
-            ra.addFlashAttribute("registerRequest", request);
-            return "redirect:/register";
+            model.addAttribute("error", ex.getMessage());
+            return "auth/register";
         } catch (DataIntegrityViolationException ex) {
-            ra.addFlashAttribute("error", "Tên đăng nhập hoặc email đã tồn tại.");
-            ra.addFlashAttribute("registerRequest", request);
-            return "redirect:/register";
+            model.addAttribute("error", "Tên đăng nhập hoặc email đã tồn tại.");
+            return "auth/register";
         }
     }
 
@@ -96,47 +91,48 @@ public class AuthController {
         return "redirect:/";
     }
 
+    // --- PHẦN HỒ SƠ ĐÃ ĐƯỢC FIX TÊN BIẾN ĐỂ KHỚP VỚI HTML ---
+
     @GetMapping("/profile")
     public String profile(HttpSession session, RedirectAttributes ra, Model model) {
         String guard = sessionUtil.require(session, ra);
         if (guard != null) return guard;
-        
+
         AuthUser user = sessionUtil.user(session);
         model.addAttribute("user", user);
-        
-        if (!model.containsAttribute("profileRequest")) {
-            ProfileUpdateRequest profileRequest = new ProfileUpdateRequest();
-            profileRequest.setFullName(user.fullName());
-            profileRequest.setEmail(user.email());
-            profileRequest.setPhone(user.phone());
-            model.addAttribute("profileRequest", profileRequest);
+
+        // Đổi profileRequest -> profileForm để khớp với th:object="${profileForm}"
+        if (!model.containsAttribute("profileForm")) {
+            ProfileUpdateRequest profileForm = new ProfileUpdateRequest();
+            profileForm.setFullName(user.fullName());
+            profileForm.setEmail(user.email());
+            profileForm.setPhone(user.phone());
+            model.addAttribute("profileForm", profileForm);
         }
-        
         return "profile";
     }
 
     @PostMapping("/profile")
-    public String updateProfile(@Valid @ModelAttribute("profileRequest") ProfileUpdateRequest request,
-                                BindingResult result, HttpSession session, RedirectAttributes ra) {
+    public String updateProfile(@Valid @ModelAttribute("profileForm") ProfileUpdateRequest request,
+                                BindingResult result, HttpSession session, Model model, RedirectAttributes ra) {
         String guard = sessionUtil.require(session, ra);
         if (guard != null) return guard;
-        
+
         AuthUser current = sessionUtil.user(session);
         if (result.hasErrors()) {
-            ra.addFlashAttribute("error", result.getAllErrors().get(0).getDefaultMessage());
-            ra.addFlashAttribute("org.springframework.validation.BindingResult.profileRequest", result);
-            ra.addFlashAttribute("profileRequest", request);
-            return "redirect:/profile";
+            model.addAttribute("user", current);
+            return "profile";
         }
-        
+
         try {
-            auth.updateProfile(current.id(), request.getFullName(), request.getEmail(), request.getPhone());
+            auth.updateProfile(current.id(), request.getFullName(), request.getEmail(), request.getPhone(), request.getPassword());
             session.setAttribute(SessionUtil.AUTH, auth.refresh(current.id()));
-            ra.addFlashAttribute("success", "Đã cập nhật hồ sơ.");
+            ra.addFlashAttribute("success", "Đã cập nhật hồ sơ thành công.");
+            return "redirect:/profile";
         } catch (IllegalArgumentException ex) {
-            ra.addFlashAttribute("error", ex.getMessage());
-            ra.addFlashAttribute("profileRequest", request);
+            model.addAttribute("error", ex.getMessage());
+            model.addAttribute("user", current);
+            return "profile";
         }
-        return "redirect:/profile";
     }
 }

@@ -17,7 +17,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
-import java.util.stream.Collectors;
 
 @Service
 public class CinemaService {
@@ -34,6 +33,14 @@ public class CinemaService {
 
     public List<Movie> movies(boolean activeOnly) {
         return catalog.movies(activeOnly);
+    }
+
+    public List<Movie> movies(boolean activeOnly, int page, int pageSize) {
+        return catalog.movies(activeOnly, page, pageSize);
+    }
+
+    public long countMovies(boolean activeOnly) {
+        return catalog.countMovies(activeOnly);
     }
 
     public Movie movie(Long id) {
@@ -65,8 +72,24 @@ public class CinemaService {
         return showtimes.publicShowtimes();
     }
 
+    public List<Showtime> publicShowtimes(int page, int pageSize) {
+        return showtimes.publicShowtimes(page, pageSize);
+    }
+
+    public long countPublicShowtimes() {
+        return showtimes.countPublicShowtimes();
+    }
+
     public List<Showtime> allShowtimes() {
         return showtimes.all();
+    }
+
+    public List<Showtime> allShowtimes(int page, int pageSize) {
+        return showtimes.all(page, pageSize);
+    }
+
+    public long countAllShowtimes() {
+        return showtimes.countAllShowtimes();
     }
 
     public Showtime showtime(Long id) {
@@ -159,6 +182,14 @@ public class CinemaService {
 
     public DashboardStats dashboard() {
         return bookings.dashboard();
+    }
+
+    public List<Showtime> showtimesByMovie(Long movieId, int page, int pageSize) {
+        return showtimes.findByMovieId(movieId, page, pageSize);
+    }
+
+    public long countShowtimesByMovie(Long movieId) {
+        return showtimes.countByMovieId(movieId);
     }
 
     private Set<Long> activeSeatIds(Long showtimeId) {

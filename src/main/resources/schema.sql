@@ -127,6 +127,37 @@ INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, 
 SELECT 'Mùa Hè Sài Gòn', g.id, 102, 'Câu chuyện tâm lý ấm áp về tình bạn, hoài bão và cơ hội làm lại giữa thành phố.', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80', TRUE
 FROM genres g WHERE g.name = 'Tâm lý' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Mùa Hè Sài Gòn');
 
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Bóng Tối Thành Phố', g.id, 124, 'Một cảnh sát chìm lần theo mạng lưới tội phạm ẩn sau ánh đèn đô thị.', 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Hành động' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Bóng Tối Thành Phố');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Người Giữ Ký Ức', g.id, 111, 'Hành trình chữa lành của một người đàn ông đi tìm lại quá khứ đã bị lãng quên.', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Tâm lý' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Người Giữ Ký Ức');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Mèo Máy Phiêu Lưu', g.id, 96, 'Một chú mèo máy tinh nghịch cùng nhóm bạn nhỏ khám phá thế giới kỳ thú.', 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Hoạt hình' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Mèo Máy Phiêu Lưu');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Thành Phố Tương Lai', g.id, 129, 'Khi công nghệ vượt ngoài tầm kiểm soát, một kỹ sư phải cứu lấy toàn bộ thành phố.', 'https://images.unsplash.com/photo-1464787958924-3f9e0e9c3d5f?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Khoa học viễn tưởng' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Thành Phố Tương Lai');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Cuộc Đua Cuối Cùng', g.id, 118, 'Một tay đua đường phố buộc phải tham gia trận đấu sinh tử để cứu em trai.', 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Hành động' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Cuộc Đua Cuối Cùng');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Nhật Ký Mùa Mưa', g.id, 104, 'Những lá thư cũ mở ra câu chuyện tình yêu dang dở giữa hai người trẻ.', 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Tâm lý' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Nhật Ký Mùa Mưa');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Vương Quốc Màu Nắng', g.id, 88, 'Một cuộc hành trình hoạt hình rực rỡ nơi ánh sáng có thể biến mọi ước mơ thành hiện thực.', 'https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Hoạt hình' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Vương Quốc Màu Nắng');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Quỹ Đạo Bí Ẩn', g.id, 121, 'Một nhóm nhà khoa học phát hiện dấu hiệu sống trên một vệ tinh bị bỏ quên.', 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Khoa học viễn tưởng' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Quỹ Đạo Bí Ẩn');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Ngọn Lửa Công Lý', g.id, 113, 'Một nhóm đặc nhiệm truy quét đường dây buôn lậu trong thành phố cảng.', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Hành động' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Ngọn Lửa Công Lý');
+INSERT INTO movies (title, genre_id, duration_minutes, description, poster_url, active)
+SELECT 'Khoảng Lặng Sau Mưa', g.id, 107, 'Một gia đình học cách tha thứ sau biến cố lớn làm thay đổi mọi thứ.', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80', TRUE
+FROM genres g WHERE g.name = 'Tâm lý' AND NOT EXISTS (SELECT 1 FROM movies WHERE title = 'Khoảng Lặng Sau Mưa');
+
 INSERT INTO showtimes (movie_id, room_id, start_time, price)
 SELECT m.id, r.id, DATEADD('DAY', 3, DATEADD('HOUR', 19, CURRENT_DATE)), 90000
 FROM movies m, rooms r
@@ -137,7 +168,53 @@ SELECT m.id, r.id, DATEADD('DAY', 4, DATEADD('HOUR', 20, CURRENT_DATE)), 85000
 FROM movies m, rooms r
 WHERE m.title = 'Mùa Hè Sài Gòn' AND r.name = 'Phòng 2'
   AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
-UPDATE showtimes SET start_time = DATEADD('DAY', 3, DATEADD('HOUR', 19, CURRENT_DATE))
-WHERE movie_id = (SELECT id FROM movies WHERE title = 'Tín Hiệu Nửa Đêm') AND room_id = (SELECT id FROM rooms WHERE name = 'Phòng 1');
-UPDATE showtimes SET start_time = DATEADD('DAY', 4, DATEADD('HOUR', 20, CURRENT_DATE))
-WHERE movie_id = (SELECT id FROM movies WHERE title = 'Mùa Hè Sài Gòn') AND room_id = (SELECT id FROM rooms WHERE name = 'Phòng 2');
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 2, DATEADD('HOUR', 18, CURRENT_DATE)), 95000
+FROM movies m, rooms r
+WHERE m.title = 'Bóng Tối Thành Phố' AND r.name = 'Phòng 1'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 5, DATEADD('HOUR', 19, CURRENT_DATE)), 82000
+FROM movies m, rooms r
+WHERE m.title = 'Người Giữ Ký Ức' AND r.name = 'Phòng 2'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 2, DATEADD('HOUR', 20, CURRENT_DATE)), 78000
+FROM movies m, rooms r
+WHERE m.title = 'Mèo Máy Phiêu Lưu' AND r.name = 'Phòng VIP'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 6, DATEADD('HOUR', 18, CURRENT_DATE)), 98000
+FROM movies m, rooms r
+WHERE m.title = 'Thành Phố Tương Lai' AND r.name = 'Phòng 1'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 3, DATEADD('HOUR', 21, CURRENT_DATE)), 90000
+FROM movies m, rooms r
+WHERE m.title = 'Cuộc Đua Cuối Cùng' AND r.name = 'Phòng 2'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 7, DATEADD('HOUR', 19, CURRENT_DATE)), 85000
+FROM movies m, rooms r
+WHERE m.title = 'Nhật Ký Mùa Mưa' AND r.name = 'Phòng VIP'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 4, DATEADD('HOUR', 18, CURRENT_DATE)), 76000
+FROM movies m, rooms r
+WHERE m.title = 'Vương Quốc Màu Nắng' AND r.name = 'Phòng 1'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 8, DATEADD('HOUR', 20, CURRENT_DATE)), 92000
+FROM movies m, rooms r
+WHERE m.title = 'Quỹ Đạo Bí Ẩn' AND r.name = 'Phòng 2'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 5, DATEADD('HOUR', 18, CURRENT_DATE)), 94000
+FROM movies m, rooms r
+WHERE m.title = 'Ngọn Lửa Công Lý' AND r.name = 'Phòng VIP'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);
+INSERT INTO showtimes (movie_id, room_id, start_time, price)
+SELECT m.id, r.id, DATEADD('DAY', 9, DATEADD('HOUR', 19, CURRENT_DATE)), 87000
+FROM movies m, rooms r
+WHERE m.title = 'Khoảng Lặng Sau Mưa' AND r.name = 'Phòng 1'
+  AND NOT EXISTS (SELECT 1 FROM showtimes s WHERE s.movie_id = m.id AND s.room_id = r.id);

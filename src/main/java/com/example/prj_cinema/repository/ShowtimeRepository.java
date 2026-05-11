@@ -24,10 +24,36 @@ public class ShowtimeRepository {
                 .list();
     }
 
+    public List<Showtime> publicShowtimes(int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        return jdbc.sql(baseSql("WHERE s.start_time > CURRENT_TIMESTAMP") + " ORDER BY s.start_time LIMIT " + pageSize + " OFFSET " + offset)
+                .query(this::map)
+                .list();
+    }
+
     public List<Showtime> all() {
         return jdbc.sql(baseSql("") + " ORDER BY s.start_time DESC")
                 .query(this::map)
                 .list();
+    }
+
+    public List<Showtime> all(int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        return jdbc.sql(baseSql("") + " ORDER BY s.start_time DESC LIMIT " + pageSize + " OFFSET " + offset)
+                .query(this::map)
+                .list();
+    }
+
+    public long countPublicShowtimes() {
+        return jdbc.sql("SELECT COUNT(*) FROM showtimes WHERE start_time > CURRENT_TIMESTAMP")
+                .query(Long.class)
+                .single();
+    }
+
+    public long countAllShowtimes() {
+        return jdbc.sql("SELECT COUNT(*) FROM showtimes")
+                .query(Long.class)
+                .single();
     }
 
     public Optional<Showtime> findById(Long id) {
@@ -35,6 +61,22 @@ public class ShowtimeRepository {
                 .param("id", id)
                 .query(this::map)
                 .optional();
+    }
+
+    public List<Showtime> findByMovieId(Long movieId, int page, int pageSize) {
+        int offset = (page - 1) * pageSize;
+        return jdbc.sql(baseSql("WHERE s.movie_id = :movieId AND s.start_time > CURRENT_TIMESTAMP") +
+                " ORDER BY s.start_time LIMIT " + pageSize + " OFFSET " + offset)
+                .param("movieId", movieId)
+                .query(this::map)
+                .list();
+    }
+
+    public long countByMovieId(Long movieId) {
+        return jdbc.sql("SELECT COUNT(*) FROM showtimes WHERE movie_id = :movieId AND start_time > CURRENT_TIMESTAMP")
+                .param("movieId", movieId)
+                .query(Long.class)
+                .single();
     }
 
     public boolean hasRoomConflict(Long roomId, Long ignoreShowtimeId, LocalDateTime start, int durationMinutes) {
